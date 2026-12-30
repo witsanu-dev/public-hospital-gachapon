@@ -1,0 +1,106 @@
+/**
+ * Pink Global Color Pattern & Complementary System (.css)
+ * Standard: Flat Gradient (No Shadow, Clean Non-Muddy Color Steps)
+ * Supports Light Mode (Default) & Standardized Dark Mode
+ */
+
+:root {
+  /* 1. Core Pink Variations */
+  --pink-a: #FF8DA1;
+  --pink-b: #FF617D;
+  --pink-c: #FF3558;
+  --pink-d: #FF0934;
+  --pink-e: #DC0027;
+  --pink-f: #B0001F;
+  --pink-g: #840017;
+  --pink-h: #840017;
+
+  /* 2. Extended Pink & Complementary Palette */
+  --pink-main: #FF3E60;
+  --pink-soft: #FF8DA1;
+  --pink-Tint: #FFDCE2;
+
+  /* Complementary & Accent Colors */
+  --comp-mint: #8DFFB2;        /* Direct Complementary Green-Mint */
+  --comp-sky: #8DDAFF;         /* Sky Blue */
+  --comp-aqua: #8DFFEB;        /* Aqua Cyan */
+  --comp-peach: #FFB28D;       /* Peach Coral */
+  --comp-orchid: #FF8DDA;      /* Orchid Pink */
+  --comp-lime: #A1FF8D;        /* Lime Green */
+  --comp-periwinkle: #8DA1FF;  /* Periwinkle Blue */
+  --comp-lavender: #B28DFF;    /* Lavender Purple */
+  --comp-chartreuse: #DAFF8D;  /* Chartreuse Yellow-Green */
+
+  /* 3. Flat Gradients (No muddy mixing - clean harmonic & stepped transitions) */
+  --grad-pink-primary: linear-gradient(90deg, #FF0934 0%, #FF3558 50%, #FF617D 100%);
+  --grad-pink-soft: linear-gradient(90deg, #FF617D 0%, #FF8DA1 100%);
+  --grad-pink-banner: linear-gradient(135deg, #FFDCE2 0%, #FF8DA1 100%);
+  --grad-pink-deep: linear-gradient(90deg, #840017 0%, #B0001F 50%, #DC0027 100%);
+
+  /* Complementary Flat Gradients */
+  --grad-mint-aqua: linear-gradient(90deg, #8DFFB2 0%, #8DFFEB 100%);
+  --grad-sky-periwinkle: linear-gradient(90deg, #8DDAFF 0%, #8DA1FF 100%);
+  --grad-lime-mint: linear-gradient(90deg, #A1FF8D 0%, #8DFFB2 100%);
+  --grad-peach-pink: linear-gradient(90deg, #FFB28D 0%, #FF8DA1 100%);
+  --grad-lavender-orchid: linear-gradient(90deg, #B28DFF 0%, #FF8DDA 100%);
+  --grad-chartreuse-lime: linear-gradient(90deg, #DAFF8D 0%, #A1FF8D 100%);
+
+  /* 4. Theme Surface Variables (Light Mode Default) */
+  --bg-page: #FFF9FA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #FFF0F3;
+  --bg-muted: #F8FAFC;
+  --border-color: #FFDCE2;
+  --border-strong: #FF8DA1;
+  --text-primary: #1E1B24;
+  --text-secondary: #524B5A;
+  --text-muted: #7E7587;
+}
+
+html.dark {
+  --bg-page: #120B10;
+  --bg-card: #1C1219;
+  --bg-subtle: #281722;
+  --bg-muted: #241921;
+  --border-color: #3D2231;
+  --border-strong: #B0001F;
+  --text-primary: #FFF5F7;
+  --text-secondary: #E2C8D0;
+  --text-muted: #9E828C;
+}
+
+/* Global Reset: Flat No-Shadow Standard */
+*, *::before, *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Flat Gradient Utility Classes */
+.bg-flat-pink-primary { background: var(--grad-pink-primary); }
+.bg-flat-pink-soft { background: var(--grad-pink-soft); }
+.bg-flat-pink-banner { background: var(--grad-pink-banner); }
+.bg-flat-pink-deep { background: var(--grad-pink-deep); }
+.bg-flat-mint-aqua { background: var(--grad-mint-aqua); }
+.bg-flat-sky-periwinkle { background: var(--grad-sky-periwinkle); }
+.bg-flat-lime-mint { background: var(--grad-lime-mint); }
+.bg-flat-peach-pink { background: var(--grad-peach-pink); }
+.bg-flat-lavender-orchid { background: var(--grad-lavender-orchid); }
+.bg-flat-chartreuse-lime { background: var(--grad-chartreuse-lime); }
+
+/* Bar Chart Classes */
+.pink-bar-1 { background: linear-gradient(90deg, #DC0027 0%, #FF0934 50%, #FF3558 100%); }
+.pink-bar-2 { background: linear-gradient(90deg, #FF3558 0%, #FF617D 100%); }
+.pink-bar-3 { background: linear-gradient(90deg, #FF617D 0%, #FF8DA1 100%); }
+.peach-bar { background: linear-gradient(90deg, #FF617D 0%, #FFB28D 100%); }
+.purple-bar { background: linear-gradient(90deg, #8DA1FF 0%, #B28DFF 100%); }
+.blue-bar { background: linear-gradient(90deg, #8DDAFF 0%, #8DA1FF 100%); }
+.orchid-bar { background: linear-gradient(90deg, #B28DFF 0%, #FF8DDA 100%); }
+
+.mint-bar { background: linear-gradient(90deg, #8DFFB2 0%, #8DFFEB 100%); }
+.aqua-bar { background: linear-gradient(90deg, #8DFFEB 0%, #8DDAFF 100%); }
+.pink-soft-bar { background: linear-gradient(90deg, #FF8DA1 0%, #FFDCE2 100%); }
+.lime-bar { background: linear-gradient(90deg, #DAFF8D 0%, #A1FF8D 100%); }
+.sky-bar { background: linear-gradient(90deg, #8DDAFF 0%, #8DA1FF 100%); }
+.green-bar { background: linear-gradient(90deg, #A1FF8D 0%, #8DFFB2 100%); }
+.periwinkle-bar { background: linear-gradient(90deg, #8DA1FF 0%, #B28DFF 100%); }
+

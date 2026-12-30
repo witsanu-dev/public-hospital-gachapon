@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" fill="none">
+  <!-- Expanded Larger Standard Outer Soft Pink Rim Heart -->
+  <path d="M42 79.5C40.2 79.5 5 59 5 31C5 16.5 16.4 7.5 28.8 7.5C35 7.5 39.2 10.7 42 14.2C44.8 10.7 49 7.5 55.2 7.5C67.6 7.5 79 16.5 79 31C79 59 43.8 79.5 42 79.5Z" fill="#FFDCE2" stroke="#840017" stroke-width="2.6"/>
+  <!-- Expanded Larger Standard Inner Crisp White Heart -->
+  <path d="M42 74.2C40.5 74.2 9.8 56 9.8 31.6C9.8 19.6 19.2 12 29.5 12C35 12 39.1 14.9 42 18.2C44.9 14.9 49 12 54.5 12C64.8 12 74.2 19.6 74.2 31.6C74.2 56 43.5 74.2 42 74.2Z" fill="#FFFFFF"/>
+  <!-- Original Symmetrical Medical Cross (+) -->
+  <rect x="27.5" y="23" width="6.4" height="19" rx="3.2" fill="#FF0934"/>
+  <rect x="21.2" y="29.3" width="19" height="6.4" rx="3.2" fill="#FF0934"/>
+  <!-- Original 3-Step Ranking Bar Chart Overflowing Out to the Right of the Heart -->
+  <rect x="37" y="46" width="9.8" height="18" rx="3.2" fill="#FF8DA1" stroke="#840017" stroke-width="2.2"/>
+  <rect x="50" y="35" width="9.8" height="29" rx="3.2" fill="#FF3558" stroke="#840017" stroke-width="2.2"/>
+  <rect x="63" y="21" width="10.2" height="43" rx="3.4" fill="#8DFFB2" stroke="#840017" stroke-width="2.4"/>
+  <!-- Original Unified Chart Base Line -->
+  <rect x="33.5" y="62.5" width="43.5" height="4.2" rx="2.1" fill="#840017"/>
+</svg>
+

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year Lucky Gachapon — ตู้กาชาปองสุ่มของขวัญปีใหม่ (Public Demo Edition)</title>
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="static/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="static/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="static/apple-touch-icon.png">
+  <link rel="shortcut icon" href="static/favicon.ico">
+  <meta name="theme-color" content="#FF3558">
+
+  <!-- Google Fonts: Google Sans & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Suppress Tailwind Play CDN notice for clean production console -->
+  <script>
+    (function () {
+      const _origWarn = console.warn;
+      console.warn = function (...args) {
+        if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) {
+          return;
+        }
+        _origWarn.apply(console, args);
+      };
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN with Dark Mode Class Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', '"Noto Sans Thai"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Shared Pink Flat-Gradient Theme & Dedicated Gachapon Styles -->
+  <link rel="stylesheet" href="static/css/pink-theme.css?v=demo_1">
+  <link rel="stylesheet" href="static/css/custom.css?v=demo_1">
+  <link rel="stylesheet" href="static/css/gachapon.css?v=demo_1">
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#FFF9FA] dark:bg-[#120B10] text-[#1E1B24] dark:text-[#FFF5F7]">
+
+  <!-- Top Navigation Bar (Full-Width Container-Fluid, Standard Hospital Logo SVG) -->
+  <nav class="sticky top-0 z-50 bg-white dark:bg-[#1C1219] border-b-2 border-[#FF8DA1] dark:border-[#B0001F]">
+    <div class="w-full px-4 sm:px-6 lg:px-10 py-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+
+      <!-- Standard Brand Logo SVG (Exact Hospital Plump Heart + Centered Medical Cross + 3-Step Bars) -->
+      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+        <div
+          class="w-14 h-14 rounded-md bg-flat-pink-primary border-2 border-[#840017] dark:border-[#FF8DA1] flex items-center justify-center shrink-0">
+          <svg class="w-12 h-12" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M42 79.5C40.2 79.5 5 59 5 31C5 16.5 16.4 7.5 28.8 7.5C35 7.5 39.2 10.7 42 14.2C44.8 10.7 49 7.5 55.2 7.5C67.6 7.5 79 16.5 79 31C79 59 43.8 79.5 42 79.5Z"
+              fill="#FFDCE2" stroke="#840017" stroke-width="2.2" />
+            <path
+              d="M42 74.2C40.5 74.2 9.8 56 9.8 31.6C9.8 19.6 19.2 12 29.5 12C35 12 39.1 14.9 42 18.2C44.9 14.9 49 12 54.5 12C64.8 12 74.2 19.6 74.2 31.6C74.2 56 43.5 74.2 42 74.2Z"
+              fill="#FFFFFF" />
+            <rect x="27.5" y="23" width="6.4" height="19" rx="3.2" fill="#FF0934" />
+            <rect x="21.2" y="29.3" width="19" height="6.4" rx="3.2" fill="#FF0934" />
+            <rect x="37" y="46" width="9.8" height="18" rx="3.2" fill="#FF8DA1" stroke="#840017" stroke-width="2.2" />
+            <rect x="50" y="35" width="9.8" height="29" rx="3.2" fill="#FF3558" stroke="#840017" stroke-width="2.2" />
+            <rect x="63" y="21" width="10.2" height="43" rx="3.4" fill="#8DFFB2" stroke="#840017" stroke-width="2.4" />
+            <rect x="33.5" y="62.5" width="43.5" height="4.2" rx="2.1" fill="#840017" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1
+              class="text-lg md:text-xl font-bold text-[#840017] dark:text-[#FF8DA1] tracking-tight whitespace-nowrap">
+              NEW YEAR GACHAPON
+            </h1>
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-[#8DFFB2] text-slate-900 whitespace-nowrap">
+              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-800 shrink-0"></i>
+              <span class="text-emerald-800">Free</span>
+            </span>
+          </div>
+          <p
+            class="text-xs font-medium text-slate-800 dark:text-pink-200/70 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+            <span>ตู้กาชาปองสุ่มของขวัญปีใหม่ออนไลน์</span>
+            <span class="text-slate-300 dark:text-pink-900">|</span>
+            <span id="bangkokClock"
+              class="font-bold text-[#DC0027] dark:text-[#FF8DA1] whitespace-nowrap">กำลังโหลดเวลา...</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Controls (Responsive col-6 / col-12, All Visible — Public Open Access) -->
+      <div class="w-full xl:w-auto grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-wrap items-center gap-2">
+        <!-- Pure Fullscreen Stage Mode Toggle -->
+        <button type="button" id="stageModeBtn" onclick="GachaponApp.toggleStageMode()"
+          class="px-3.5 py-2 bg-[#B28DFF] hover:bg-[#FF8DDA] text-slate-900 rounded-md text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="maximize-2" class="w-4 h-4 shrink-0"></i>
+          <span>Full Screen</span>
+        </button>
+
+        <!-- Dual-Screen Dedicated Projector Stage Window -->
+        <button type="button" onclick="GachaponApp.openDualStageWindow()"
+          class="px-3.5 py-2 bg-[#FFB28D] hover:bg-[#DAFF8D] text-slate-900 rounded-md text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="monitor-play" class="w-4 h-4 shrink-0"></i>
+          <span>TV Monitor</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button type="button" id="soundToggleBtn" onclick="GachaponApp.toggleSound()"
+          class="px-3.5 py-2 bg-[#8DDAFF] hover:bg-[#8DA1FF] text-slate-900 rounded-md text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="volume-2" class="w-4 h-4 shrink-0"></i>
+          <span>เปิดเสียง</span>
+        </button>
+
+        <!-- Public Open Mode Indicator Badge (No PIN Lock) -->
+        <span id="hostAuthBtn"
+          class="px-3.5 py-2 bg-[#8DFFB2] text-slate-900 border border-emerald-700 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="unlock" class="w-4 h-4 shrink-0 text-emerald-800"></i>
+          <span>โหมดสาธารณะ</span>
+        </span>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button type="button" id="themeToggleBtn" onclick="GachaponApp.toggleDarkMode()"
+          class="col-span-2 sm:col-span-1 px-3.5 py-2 bg-[#FFF0F3] dark:bg-zinc-800 hover:bg-[#FFDCE2] dark:hover:bg-zinc-700 text-[#840017] dark:text-[#DAFF8D] border border-[#FF8DA1] dark:border-pink-900 rounded-md text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="moon" class="w-4 h-4 shrink-0"></i>
+          <span>Dark</span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Main Content (Full-Width Container-Fluid) -->
+  <main class="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 space-y-6">
+
+    <!-- 4 Executive KPI Summary Cards (Flat Gradient, Custom SVG No Dots/No Sparkles) -->
+    <div id="gachaKpiRow" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+
+      <!-- KPI 1: Gifts Remaining -->
+      <div
+        class="bg-white dark:bg-[#1C1219] rounded-md p-4 border-2 border-[#FF8DA1] dark:border-[#B0001F] flex items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold text-[#B0001F] dark:text-[#FF8DA1] flex items-center gap-1.5">
+            <i data-lucide="gift" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">ของขวัญคงเหลือ</span>
+          </div>
+          <div id="kpiGiftsRemaining" class="text-2xl md:text-3xl font-bold text-[#FF0934] dark:text-white mt-1">- ชิ้น
+          </div>
+          <div id="kpiGiftsSub" class="text-[11px] text-slate-500 dark:text-pink-200/60 mt-0.5 truncate">
+            กำลังโหลดข้อมูล...</div>
+        </div>
+        <div id="kpiSvgGifts" class="shrink-0"></div>
+      </div>
+
+      <!-- KPI 2: Draws Confirmed -->
+      <div
+        class="bg-white dark:bg-[#1C1219] rounded-md p-4 border-2 border-[#8DFFB2] dark:border-emerald-700 flex items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold text-emerald-800 dark:text-[#8DFFB2] flex items-center gap-1.5">
+            <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">รางวัลที่แจกไปแล้ว</span>
+          </div>
+          <div id="kpiDrawsDone" class="text-2xl md:text-3xl font-bold text-emerald-700 dark:text-[#8DFFB2] mt-1">-
+            รางวัล</div>
+          <div id="kpiDrawsSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            บันทึกประวัติอัตโนมัติ</div>
+        </div>
+        <div id="kpiSvgDraws" class="shrink-0"></div>
+      </div>
+
+      <!-- KPI 3: Eligible Participants -->
+      <div
+        class="bg-white dark:bg-[#1C1219] rounded-md p-4 border-2 border-[#8DDAFF] dark:border-sky-800 flex items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold text-sky-800 dark:text-[#8DDAFF] flex items-center gap-1.5">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">ผู้มีสิทธิ์ลุ้นรางวัลคงเหลือ</span>
+          </div>
+          <div id="kpiEligiblePool" class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-1">- คน
+          </div>
+          <div id="kpiEligibleSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            เชื่อมโยงฐานบุคลากร Active</div>
+        </div>
+        <div id="kpiSvgEligible" class="shrink-0"></div>
+      </div>
+
+      <!-- KPI 4: Grand Prizes Remaining -->
+      <div
+        class="bg-white dark:bg-[#1C1219] rounded-md p-4 border-2 border-[#FFB28D] dark:border-orange-800 flex items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold text-orange-800 dark:text-[#FFB28D] flex items-center gap-1.5">
+            <i data-lucide="crown" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">รางวัลใหญ่คงเหลือ</span>
+          </div>
+          <div id="kpiGrandRemaining" class="text-2xl md:text-3xl font-bold text-[#DC0027] dark:text-[#DAFF8D] mt-1">-
+            ชิ้น</div>
+          <div id="kpiGrandSub" class="text-[11px] text-slate-500 dark:text-pink-200/60 mt-0.5 truncate">
+            รางวัลพิเศษคงเหลือ - ชิ้น</div>
+        </div>
+        <div id="kpiSvgGrand" class="shrink-0"></div>
+      </div>
+
+    </div>
+
+    <!-- Main 2-Column Interactive Workspace (Responsive 12-Col Grid) -->
+    <div id="gachaMainGrid" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (5 Cols): Interactive Gachapon Machine & Draw Controls -->
+      <section id="gachaLeftStage"
+        class="gacha-stage-card xl:col-span-5 bg-white dark:bg-[#1C1219] rounded-md border-2 border-[#FF8DA1] dark:border-[#B0001F] p-4 sm:p-5 space-y-4">
+
+        <!-- Header Banner -->
+        <div id="gachaLeftHeader"
+          class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#FFDCE2] dark:border-[#3D2231]">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[#840017] dark:text-[#FF8DA1] flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-[#FF0934] shrink-0"></i>
+              <span>ตู้กาชาปองสุ่มของขวัญปีใหม่</span>
+            </h2>
+            <p class="text-[11px] text-slate-500 dark:text-pink-200/60 mt-0.5">
+              คลิกที่คันโยกบนตู้หรือกดปุ่มด้านล่างเพื่อหมุนสุ่มด้วยระบบ CSPRNG
+            </p>
+          </div>
+          <button type="button" onclick="GachaponApp.loadState(true)"
+            class="px-2.5 py-1.5 rounded-md bg-[#FFF0F3] dark:bg-zinc-800 hover:bg-[#FFDCE2] text-[#840017] dark:text-[#FF8DA1] border border-[#FF8DA1] text-xs font-bold transition flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>รีเฟรช</span>
+          </button>
+        </div>
+
+        <!-- Capsule Tier Legend (Interactive & Synced with Target Gift Select) -->
+        <div id="gachaTierLegendRow" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] font-bold">
+          <button type="button" id="tierBadge-grand" onclick="GachaponApp.toggleTierBadge('grand')"
+            title="คลิกเพื่อกรองสุ่มเฉพาะรางวัลใหญ่"
+            class="gacha-tier-pill px-2 py-1.5 rounded-md tier-badge-grand flex items-center justify-center gap-1 truncate">
+            <i data-lucide="check-circle-2" class="tier-check-icon hidden w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">รางวัลใหญ่</span>
+          </button>
+          <button type="button" id="tierBadge-special" onclick="GachaponApp.toggleTierBadge('special')"
+            title="คลิกเพื่อกรองสุ่มเฉพาะรางวัลพิเศษ"
+            class="gacha-tier-pill px-2 py-1.5 rounded-md tier-badge-special flex items-center justify-center gap-1 truncate">
+            <i data-lucide="check-circle-2" class="tier-check-icon hidden w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">รางวัลพิเศษ</span>
+          </button>
+          <button type="button" id="tierBadge-standard" onclick="GachaponApp.toggleTierBadge('standard')"
+            title="คลิกเพื่อกรองสุ่มเฉพาะรางวัลทั่วไป"
+            class="gacha-tier-pill px-2 py-1.5 rounded-md tier-badge-standard flex items-center justify-center gap-1 truncate">
+            <i data-lucide="check-circle-2" class="tier-check-icon hidden w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">รางวัลทั่วไป</span>
+          </button>
+          <button type="button" id="tierBadge-bonus" onclick="GachaponApp.toggleTierBadge('bonus')"
+            title="คลิกเพื่อกรองสุ่มเฉพาะขวัญถุง"
+            class="gacha-tier-pill px-2 py-1.5 rounded-md tier-badge-bonus flex items-center justify-center gap-1 truncate">
+            <i data-lucide="check-circle-2" class="tier-check-icon hidden w-3.5 h-3.5 shrink-0"></i>
+            <span class="truncate">ขวัญถุง</span>
+          </button>
+        </div>
+
+        <!-- Custom Vector SVG Gachapon Machine Mount -->
+        <div id="gachaMachineFrame"
+          class="py-2 bg-[#FFF9FA] dark:bg-[#160D13] rounded-md border-2 border-[#FFDCE2] dark:border-[#3D2231] px-3">
+          <div id="gachaMachineMount" class="gacha-machine-wrap"></div>
+        </div>
+
+        <!-- Gachapon Theme Studio: 22 Machine Styles & 22 Cute Capsule Designs (Left Collapsible Stage Rail in TV/Stage Mode) -->
+        <div id="gachaThemeStudio"
+          class="bg-[#FFF9FA] dark:bg-[#160D13] rounded-md border border-[#FFDCE2] dark:border-[#3D2231] p-3 space-y-2.5">
+          <div id="themeStudioHeader" class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-[#840017] dark:text-[#FF8DA1] flex items-center gap-1.5">
+              <i data-lucide="palette" class="w-3.5 h-3.5 text-[#FF3558]"></i>
+              <span>เลือกสไตล์ตู้ (22 แบบ) &amp; ลูกกาชาปอง (22 แบบ)</span>
+            </span>
+            <span id="themeActiveLabel"
+              class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FFDCE2] text-[#840017] whitespace-nowrap">ชมพูกมลาไสย</span>
+          </div>
+
+          <!-- Category Switcher: Standard (10) | 12 Thai Zodiacs (12) | Stage Prize Tier Tab + Icon-Only Zodiac Pair & Collapse -->
+          <div id="themeCategoryTabs" class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnCatStandard" onclick="GachaponApp.setThemeCategory('standard')"
+                title="ธีมพิเศษและทันสมัย (10 แบบ)"
+                class="gacha-cat-btn active px-2.5 py-1.5 rounded-md text-[11px] font-bold border-2 border-[#840017] bg-[#FF3558] text-white transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="swatch-text-label">ธีมพิเศษ (10)</span>
+              </button>
+              <button type="button" id="btnCatZodiac" onclick="GachaponApp.setThemeCategory('zodiac')"
+                title="ธีม 12 นักษัตรไทย น่ารัก (12 แบบ)"
+                class="gacha-cat-btn px-2.5 py-1.5 rounded-md text-[11px] font-bold border-2 border-[#FFDCE2] dark:border-[#3D2231] bg-white dark:bg-[#1C1219] text-[#840017] dark:text-[#FF8DA1] transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="paw-print" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="swatch-text-label">12 นักษัตรไทย (12)</span>
+              </button>
+              <!-- Tab 3 (Stage/TV Mode Only): Prize Tier Badge Selector -->
+              <button type="button" id="btnCatTier" onclick="GachaponApp.setThemeCategory('tier')"
+                title="เลือกประเภทรางวัลที่จะสุ่ม"
+                class="stage-only-inline gacha-cat-btn px-2.5 py-1.5 rounded-md text-[11px] font-bold border-2 border-[#FFDCE2] dark:border-[#3D2231] bg-white dark:bg-[#1C1219] text-[#840017] dark:text-[#FF8DA1] transition items-center justify-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="award" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="swatch-text-label">ประเภทรางวัล</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnMatchZodiacPair" onclick="GachaponApp.syncMatchingZodiacPair()"
+                title="จับคู่ลูกกาชาปองให้ตรงกับตู้นักษัตรที่เลือก"
+                class="hidden px-2 py-1 rounded-md text-[10px] font-bold bg-[#8DFFB2] hover:bg-[#DAFF8D] text-emerald-950 border border-emerald-700 transition items-center justify-center gap-1 whitespace-nowrap">
+                <i data-lucide="link-2" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="swatch-text-label">จับคู่ลูกนักษัตรเดียวกัน</span>
+              </button>
+              <!-- Collapse Left Stage Rail (Stage/TV Mode Only) -->
+              <button type="button" id="btnCollapseStageLeft" onclick="GachaponApp.toggleStageRail('left')"
+                title="ยุบแผงตัวเลือกด้านซ้าย"
+                class="stage-only-inline stage-rail-collapse-btn w-9 h-9 rounded-md bg-[#FFF0F3] dark:bg-zinc-800 hover:bg-[#FFDCE2] text-[#840017] dark:text-[#FF8DA1] border-2 border-[#FF8DA1] dark:border-[#B0001F] transition items-center justify-center shrink-0">
+                <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="themeStudioPickers" class="space-y-2 custom-scroll">
+            <!-- Machine Theme Picker -->
+            <div id="machineStylePicker" class="grid grid-cols-5 gap-1.5"></div>
+            <!-- Divider between Machines and Capsules in Left Stage Rail -->
+            <div id="themeStudioDivider"
+              class="hidden w-full h-0.5 bg-[#FFDCE2] dark:bg-[#3D2231] rounded-full shrink-0 my-1"></div>
+            <!-- Capsule Design Picker -->
+            <div id="capsuleStylePicker" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+            <!-- Tab 3 Panel (Stage/TV Mode Only): Interactive Prize Tier Badges -->
+            <div id="stageTierPanel" class="hidden space-y-2.5 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Mode Selector: Prize + Staff vs Gift Only -->
+        <div id="gachaControlStack" class="space-y-3 pt-1">
+          <div class="flex gap-2">
+            <button type="button" id="btnModePrizeStaff" onclick="GachaponApp.setDrawMode('prize_and_staff')"
+              class="flex-1 py-2 px-3 rounded-md text-xs font-bold bg-[#FF3558] text-white border border-[#840017] transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
+              <span>สุ่มผู้โชคดี + ของขวัญ</span>
+            </button>
+            <button type="button" id="btnModeGiftOnly" onclick="GachaponApp.setDrawMode('gift_only')"
+              class="flex-1 py-2 px-3 rounded-md text-xs font-bold bg-[#FFF0F3] dark:bg-zinc-800 text-[#840017] dark:text-[#FF8DA1] border border-[#FF8DA1] dark:border-pink-900 hover:bg-[#FFDCE2] transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="gift" class="w-4 h-4 shrink-0"></i>
+              <span>สุ่มของขวัญจากตู้</span>
+            </button>
+          </div>
+
+          <!-- Searchable Select 1: Target Gift -->
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+              <i data-lucide="package-open" class="w-3.5 h-3.5 text-[#FF3558]"></i>
+              <span>เลือกรางวัลที่จะสุ่มในรอบนี้</span>
+            </label>
+            <select id="gachaGiftSelect" class="w-full text-xs"></select>
+          </div>
+
+          <!-- Searchable Select 2: Target Workgroup (Hidden in gift_only mode) -->
+          <div id="workgroupSelectWrap" class="space-y-1">
+            <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+              <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#FF3558]"></i>
+              <span>กรองกลุ่มงานผู้มีสิทธิ์ลุ้นรางวัล</span>
+            </label>
+            <select id="gachaWgSelect" class="w-full text-xs"></select>
+          </div>
+
+          <!-- Fairness Rules Checkboxes -->
+          <div
+            class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs bg-[#FFF0F3] dark:bg-[#281722] rounded-md px-3 py-2 border border-[#FFDCE2] dark:border-[#3D2231]">
+            <label id="noDupRuleWrap"
+              class="inline-flex items-center gap-1.5 font-bold text-[#840017] dark:text-[#FF8DA1] cursor-pointer">
+              <input id="chkNoDuplicate" type="checkbox" checked class="w-4 h-4 accent-[#FF0934] rounded">
+              <span>ตัดชื่อผู้ได้รางวัลแล้ว (ไม่ซ้ำ)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+              <input id="chkDeductStock" type="checkbox" checked class="w-4 h-4 accent-[#FF0934] rounded">
+              <span>ตัดสต็อกของขวัญอัตโนมัติ</span>
+            </label>
+          </div>
+
+          <!-- Primary Spin Action Buttons (x1, x3, x5, x10) -->
+          <div class="space-y-2 pt-1">
+            <button type="button" id="btnDraw1" onclick="GachaponApp.handleDraw(1)"
+              class="gacha-btn w-full py-3.5 px-4 bg-flat-pink-primary hover:opacity-95 text-white border-2 border-[#840017] rounded-md text-sm sm:text-base font-bold transition flex items-center justify-center gap-2">
+              <i data-lucide="dices" class="w-5 h-5 shrink-0"></i>
+              <span>หมุนตู้กาชาปอง! (สุ่ม 1 รางวัล)</span>
+            </button>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="btnDraw3" onclick="GachaponApp.handleDraw(3)"
+                class="gacha-btn py-2 px-3 bg-[#FFDCE2] hover:bg-[#FF8DA1] text-[#840017] border border-[#FF617D] rounded-md text-xs font-bold transition">
+                หมุนชุด x3
+              </button>
+              <button type="button" id="btnDraw5" onclick="GachaponApp.handleDraw(5)"
+                class="gacha-btn py-2 px-3 bg-[#8DDAFF] hover:bg-[#8DA1FF] text-slate-900 border border-sky-700 rounded-md text-xs font-bold transition">
+                หมุนชุด x5
+              </button>
+              <button type="button" id="btnDraw10" onclick="GachaponApp.handleDraw(10)"
+                class="gacha-btn py-2 px-3 bg-[#8DFFB2] hover:bg-[#DAFF8D] text-slate-900 border border-emerald-700 rounded-md text-xs font-bold transition">
+                หมุนชุด x10
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN (7 Cols): 3 Management & Results Tabs -->
+      <section id="gachaRightPanel"
+        class="xl:col-span-7 bg-white dark:bg-[#1C1219] rounded-md border-2 border-[#FFDCE2] dark:border-[#3D2231] p-4 sm:p-5 space-y-4">
+
+        <!-- 3-Tab Navigation Bar -->
+        <div id="gachaTabsNav"
+          class="bg-[#FFF9FA] dark:bg-[#160D13] rounded-md p-1.5 border border-[#FFDCE2] dark:border-[#3D2231] grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+          <button type="button" id="gtab-history" onclick="GachaponApp.switchTab('history')"
+            class="w-full py-2.5 px-3 rounded-md text-xs font-bold transition text-white bg-flat-pink-primary flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+            <span>ผลรางวัลและผู้โชคดี</span>
+          </button>
+          <button type="button" id="gtab-gifts" onclick="GachaponApp.switchTab('gifts')"
+            class="w-full py-2.5 px-3 rounded-md text-xs font-bold transition text-slate-700 dark:text-slate-300 hover:bg-[#FFF0F3] dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="gift" class="w-4 h-4 shrink-0"></i>
+            <span>คลังของขวัญปีใหม่</span>
+          </button>
+          <button type="button" id="gtab-participants" onclick="GachaponApp.switchTab('participants')"
+            class="w-full py-2.5 px-3 rounded-md text-xs font-bold transition text-slate-700 dark:text-slate-300 hover:bg-[#FFF0F3] dark:hover:bg-zinc-800 flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span>รายชื่อผู้มีสิทธิ์ลุ้นรางวัล</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: DRAW HISTORY & AUDIT LOG -->
+        <div id="panel-history" class="space-y-3 fade-in">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center no-print">
+            <div class="md:col-span-5 relative">
+              <i data-lucide="search" class="w-4 h-4 text-[#FF3558] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="historySearchInput" type="text" placeholder="ค้นหาชื่อผู้โชคดี, ของขวัญ, หน่วยงาน..."
+                class="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-md border-2 border-[#FF8DA1] dark:border-[#B0001F] bg-white dark:bg-[#1C1219] text-slate-800 dark:text-white outline-none focus:border-[#FF0934]">
+            </div>
+            <div class="md:col-span-4">
+              <select id="historyTierFilter" class="w-full text-xs">
+                <option value="all">ทุกระดับรางวัล</option>
+                <option value="grand">รางวัลใหญ่</option>
+                <option value="special">รางวัลพิเศษ</option>
+                <option value="standard">รางวัลทั่วไป</option>
+                <option value="bonus">ขวัญถุง</option>
+              </select>
+            </div>
+            <div class="md:col-span-3 flex items-center gap-1.5">
+              <button type="button" onclick="GachaponApp.exportHistoryCSV()"
+                class="flex-1 py-2 px-2.5 bg-[#FFDCE2] hover:bg-[#FF8DA1] text-[#840017] rounded-md text-xs font-bold transition flex items-center justify-center gap-1 whitespace-nowrap">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>CSV</span>
+              </button>
+              <button type="button" onclick="GachaponApp.printSummary()"
+                class="flex-1 py-2 px-2.5 bg-[#8DDAFF] hover:bg-[#8DA1FF] text-slate-900 rounded-md text-xs font-bold transition flex items-center justify-center gap-1 whitespace-nowrap">
+                <i data-lucide="printer" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>พิมพ์</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <span>แสดงประวัติ <strong id="historyMatchedCount" class="text-[#FF0934] dark:text-[#FF8DA1]">0</strong>
+              รายการ (เรียงล่าสุดขึ้นก่อน)</span>
+            <div class="no-print flex flex-wrap items-center gap-2">
+              <button type="button" onclick="GachaponApp.promptUndoDraw(null)"
+                class="px-2.5 py-1.5 rounded-md bg-[#FFF0F3] dark:bg-zinc-800 hover:bg-[#FFDCE2] text-[#840017] dark:text-[#FF8DA1] border border-[#FF8DA1] text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>ยกเลิกรอบล่าสุด</span>
+              </button>
+              <button type="button" onclick="GachaponApp.promptClearHistory()"
+                class="px-2.5 py-1.5 rounded-md bg-[#DC0027] hover:bg-[#B0001F] text-white border border-[#840017] text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>ล้างประวัติการสุ่ม</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto rounded-md border-2 border-[#FFDCE2] dark:border-[#3D2231]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="bg-[#FFF0F3] dark:bg-[#281722] text-[#840017] dark:text-[#FF8DA1] text-xs font-bold border-b-2 border-[#FFDCE2] dark:border-[#3D2231]">
+                  <th class="py-3 px-3 text-center whitespace-nowrap">รอบที่</th>
+                  <th class="py-3 px-3 whitespace-nowrap">ของขวัญ &amp; ระดับ</th>
+                  <th class="py-3 px-3 whitespace-nowrap">ผู้โชคดี / หน่วยงาน</th>
+                  <th class="py-3 px-3 whitespace-nowrap">เวลาที่สุ่ม</th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap">สถานะ</th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap no-print">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody" class="bg-white dark:bg-[#1C1219] text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: GIFT POOL MANAGEMENT -->
+        <div id="panel-gifts" class="hidden space-y-3 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-[#FF3558] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="giftSearchInput" type="text" placeholder="ค้นหาชื่อของขวัญในตู้..."
+                class="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-md border-2 border-[#FF8DA1] dark:border-[#B0001F] bg-white dark:bg-[#1C1219] text-slate-800 dark:text-white outline-none focus:border-[#FF0934]">
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="GachaponApp.openGiftModal(null)"
+                class="px-3.5 py-2 bg-[#FF3558] hover:bg-[#DC0027] text-white rounded-md text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>เพิ่มของขวัญ</span>
+              </button>
+              <button type="button" onclick="GachaponApp.promptResetEvent()"
+                class="px-3.5 py-2 bg-[#FFF0F3] dark:bg-zinc-800 hover:bg-[#FFDCE2] text-[#840017] dark:text-[#FF8DA1] border border-[#FF8DA1] rounded-md text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <span>รีเซ็ตกิจกรรม</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-md border-2 border-[#FFDCE2] dark:border-[#3D2231]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="bg-[#FFF0F3] dark:bg-[#281722] text-[#840017] dark:text-[#FF8DA1] text-xs font-bold border-b-2 border-[#FFDCE2] dark:border-[#3D2231]">
+                  <th class="py-3 px-3 whitespace-nowrap">รายการของขวัญปีใหม่</th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap">ระดับ</th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap">คงเหลือ</th>
+                  <th class="py-3 px-3 whitespace-nowrap">สัดส่วนสต็อก</th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="giftsTableBody" class="bg-white dark:bg-[#1C1219] text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: PARTICIPANT POOL (PDPA SAFE) -->
+        <div id="panel-participants" class="hidden space-y-3 fade-in">
+          <!-- Source Switcher & Custom Tools -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF9FA] dark:bg-[#160D13] p-2.5 rounded-md border border-[#FFDCE2] dark:border-[#3D2231]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnSrcHospital" onclick="GachaponApp.switchParticipantSource('hospital_active')"
+                class="px-3 py-2 rounded-md text-xs font-bold bg-[#FF3558] text-white border border-[#840017] transition whitespace-nowrap">
+                รายชื่อพนักงาน Demo (60 คน)
+              </button>
+              <button type="button" id="btnSrcCustom" onclick="GachaponApp.switchParticipantSource('custom')"
+                class="px-3 py-2 rounded-md text-xs font-bold bg-[#FFF0F3] dark:bg-zinc-800 text-[#840017] dark:text-[#FF8DA1] border border-[#FF8DA1] transition whitespace-nowrap">
+                รายชื่อกำหนดเอง / หางบัตร
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="GachaponApp.openCustomParticipantModal(null)"
+                class="px-2.5 py-1.5 rounded-md bg-[#FF3558] hover:bg-[#DC0027] text-white text-xs font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                <span>เพิ่มรายคน</span>
+              </button>
+              <button type="button" onclick="GachaponApp.openBulkImportModal()"
+                class="px-2.5 py-1.5 rounded-md bg-[#8DDAFF] hover:bg-[#8DA1FF] text-slate-900 text-xs font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>
+                <span>วางรายชื่อ</span>
+              </button>
+              <button type="button" onclick="GachaponApp.openTicketGeneratorModal()"
+                class="px-2.5 py-1.5 rounded-md bg-[#8DFFB2] hover:bg-[#DAFF8D] text-slate-900 text-xs font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                <span>สร้างเลขหางบัตร</span>
+              </button>
+              <button type="button" id="btnClearCustomParticipants"
+                onclick="GachaponApp.promptClearCustomParticipants()"
+                class="px-2.5 py-1.5 rounded-md bg-[#FFDCE2] hover:bg-[#FF8DA1] text-[#840017] border border-[#FF617D] text-xs font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>ล้างรายชื่อกำหนดเอง</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Public Demo Participant Roster (Always Unlocked) -->
+          <div id="participantsUnlockedBox" class="space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+              <div class="md:col-span-5 relative">
+                <i data-lucide="search" class="w-4 h-4 text-[#FF3558] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="participantSearchInput" type="text" placeholder="ค้นหาชื่อ, รหัส, หน่วยงาน..."
+                  class="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-md border-2 border-[#FF8DA1] dark:border-[#B0001F] bg-white dark:bg-[#1C1219] text-slate-800 dark:text-white outline-none focus:border-[#FF0934]">
+              </div>
+              <div class="md:col-span-4">
+                <select id="participantWgFilter" class="w-full text-xs"></select>
+              </div>
+              <div class="md:col-span-3">
+                <select id="participantStatusFilter" class="w-full text-xs">
+                  <option value="all">ทุกสถานะสิทธิ์</option>
+                  <option value="eligible">มีสิทธิ์ลุ้น</option>
+                  <option value="ineligible">ไม่มีสิทธิ์ลุ้น (งดสิทธิ์)</option>
+                  <option value="confirmed">ได้รางวัลแล้ว</option>
+                  <option value="forfeited">สละสิทธิ์</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+              <div class="flex flex-wrap items-center gap-2">
+                <span>พบ <strong id="participantMatchedCount" class="text-[#FF0934] dark:text-[#FF8DA1]">0</strong>
+                  คน</span>
+                <span id="participantExcludedBadge"
+                  class="hidden px-2 py-0.5 rounded bg-[#FFB28D] text-[#840017] text-[11px] font-bold">งดสิทธิ์ 0
+                  คน</span>
+              </div>
+              <button type="button" id="btnRestoreAllEligibility" onclick="GachaponApp.promptRestoreAllEligibility()"
+                class="hidden px-2.5 py-1 rounded-md bg-[#8DFFB2] hover:bg-[#DAFF8D] text-emerald-950 border border-emerald-700 text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                <span>คืนสิทธิ์ที่งดทั้งหมด</span>
+              </button>
+            </div>
+
+            <div
+              class="overflow-x-auto max-h-[460px] custom-scroll rounded-md border-2 border-[#FFDCE2] dark:border-[#3D2231]">
+              <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 z-10">
+                  <tr
+                    class="bg-[#FFF0F3] dark:bg-[#281722] text-[#840017] dark:text-[#FF8DA1] text-xs font-bold border-b-2 border-[#FFDCE2] dark:border-[#3D2231]">
+                    <th class="py-2.5 px-3 whitespace-nowrap">รหัส</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">ชื่อ-สกุล / หมายเลข</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">หน่วยงาน</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap">กลุ่มงาน</th>
+                    <th class="py-2.5 px-3 text-center whitespace-nowrap">สถานะ</th>
+                    <th class="py-2.5 px-3 text-center whitespace-nowrap">จัดการสิทธิ์</th>
+                  </tr>
+                </thead>
+                <tbody id="participantsTableBody" class="bg-white dark:bg-[#1C1219] text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Stage Mode Mobile Drawer Backdrop (Tap Outside to Close Left/Right Drawers on < 1024px) -->
+  <div id="stageDrawerBackdrop" class="stage-drawer-backdrop hidden" onclick="GachaponApp.closeMobileStageDrawers()">
+  </div>
+
+  <!-- Stage Mode Floating Edge Expand Handles (Visible When Left/Right Side Rail Is Collapsed) -->
+  <button type="button" id="stageLeftReopenBtn" onclick="GachaponApp.toggleStageRail('left', false)"
+    title="ขยายเมนูสไตล์ตู้ ลูกกาชาปอง และประเภทรางวัล"
+    class="stage-reopen-btn stage-reopen-left rounded-md bg-white/95 dark:bg-[#1C1219]/95 border-2 border-[#FF8DA1] dark:border-[#B0001F] text-[#840017] dark:text-[#FF8DA1] flex flex-col items-center justify-center gap-1 p-2 transition hover:bg-[#FFF0F3] dark:hover:bg-[#281722]">
+    <i data-lucide="palette" class="w-5 h-5 text-[#FF3558] shrink-0"></i>
+    <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+  </button>
+
+  <button type="button" id="stageRightReopenBtn" onclick="GachaponApp.toggleStageRail('right', false)"
+    title="ขยายรายการรางวัลก่อนหน้านี้"
+    class="stage-reopen-btn stage-reopen-right rounded-md bg-white/95 dark:bg-[#1C1219]/95 border-2 border-[#FF8DA1] dark:border-[#B0001F] text-[#840017] dark:text-[#FF8DA1] flex flex-col items-center justify-center gap-1 p-2 transition hover:bg-[#FFF0F3] dark:hover:bg-[#281722]">
+    <i data-lucide="trophy" class="w-5 h-5 text-[#FF3558] shrink-0"></i>
+    <span id="stageRecentCountBadge"
+      class="px-1.5 py-0.5 rounded bg-[#FFDCE2] dark:bg-[#B0001F] text-[#840017] dark:text-white text-[10px] font-bold leading-none">0</span>
+    <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
+  </button>
+
+  <!-- Stage Mode Right Floating Rail: Recent Winners Showcase (Visible Only in Pure Stage / TV Mode) -->
+  <aside id="gachaStageHistoryRail" aria-label="รางวัลก่อนหน้านี้"
+    class="stage-history-rail bg-white/95 dark:bg-[#1C1219]/95 rounded-md border-2 border-[#FF8DA1] dark:border-[#B0001F] flex flex-col overflow-hidden">
+    <div
+      class="px-3.5 py-2.5 bg-[#FFF0F3] dark:bg-[#281722] border-b-2 border-[#FFDCE2] dark:border-[#3D2231] flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span
+          class="w-8 h-8 rounded-md bg-flat-pink-primary text-white border border-[#840017] inline-flex items-center justify-center shrink-0">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+        </span>
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-[#840017] dark:text-[#FF8DA1] leading-tight truncate">รางวัลก่อนหน้านี้</h3>
+          <span id="stageRecentCount" class="text-[11px] font-semibold text-slate-600 dark:text-pink-200/70">0
+            รางวัล</span>
+        </div>
+      </div>
+      <button type="button" id="btnCollapseStageRight" onclick="GachaponApp.toggleStageRail('right')"
+        title="ยุบแผงรางวัลก่อนหน้านี้"
+        class="stage-rail-collapse-btn w-9 h-9 rounded-md bg-white dark:bg-zinc-800 hover:bg-[#FFDCE2] text-[#840017] dark:text-[#FF8DA1] border-2 border-[#FF8DA1] dark:border-[#B0001F] transition inline-flex items-center justify-center shrink-0">
+        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+      </button>
+    </div>
+    <div id="stageRecentList" class="flex-1 overflow-y-auto custom-scroll p-2.5 space-y-2.5"></div>
+  </aside>
+
+  <!-- Capsule Crack-Open & Winner Reveal Overlay Modal -->
+  <div id="gachaRevealOverlay" class="gacha-reveal-backdrop hidden"
+    onclick="if(event.target === this) GachaponApp.closeRevealModal()">
+    <div id="gachaRevealContent" class="w-full flex items-center justify-center"></div>
+  </div>
+
+  <!-- Standardized Developer Footer (Strict AGENTS.md Rule 10) -->
+  <footer
+    class="w-full bg-white dark:bg-[#1C1219] border-t-2 border-[#FFDCE2] dark:border-[#3D2231] mt-8 py-4 px-4 sm:px-6 lg:px-10">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-mono font-bold text-[#840017] dark:text-[#FF8DA1]">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#FFDCE2] text-[#840017]">
+          <i data-lucide="terminal" class="w-4 h-4"></i>
+        </span>
+        <span>DEVELOPMENT BY wITsaNU _&lt;</span>
+      </div>
+      <div class="text-center sm:text-right text-slate-600 dark:text-pink-200/80 font-medium">
+        <span class="font-bold text-slate-900 dark:text-white">วิษณุ ศรีโยธา</span>
+        <span class="mx-1.5 text-[#FF617D]">•</span>
+        <span>นักวิชาการคอมพิวเตอร์</span>
+        <span class="mx-1.5 text-[#FF617D]">•</span>
+        <span>กลุ่มงานสุขภาพดิจิทัล โรงพยาบาลกมลาไสย จังหวัดกาฬสินธุ์</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Gachapon Frontend Scripts -->
+  <script src="static/js/gachapon-themes.js?v=demo_1"></script>
+  <script src="static/js/gachapon-svg.js?v=demo_1"></script>
+  <script src="static/js/gachapon-api.js?v=demo_1"></script>
+  <script src="static/js/gachapon-app.js?v=demo_1"></script>
+</body>
+
+</html>
